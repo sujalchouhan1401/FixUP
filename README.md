@@ -1,1 +1,2 @@
 # FixUP
+FixUp is an AI-powered web application designed to automate the sorting, prioritization, and routing of student complaints at JK Lakshmipat University (JKLU). Instead of administrators manually reading every incoming campus issue—ranging from hostel water/electricity outages to library book requests—the platform uses Natural Language Processing (NLP) and Machine Learning to recommend a category, an urgency level, and the responsible department.

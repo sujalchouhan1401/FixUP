@@ -177,6 +177,39 @@ python verify_phase5_live.py
 
 ---
 
+## 🌐 Production Deployment
+
+The project is pre-configured with `render.yaml`, `Procfile`, `vercel.json`, and `_redirects` for instant deployment.
+
+### Option A: Render (Backend) + Vercel (Frontend) — Recommended
+
+#### 1. Deploy Backend on [Render](https://render.com)
+1. In Render Dashboard, click **New +** → **Web Service** → select `FixUP`.
+2. Settings:
+   - **Root Directory**: `fixup_backend`
+   - **Environment**: `Python 3`
+   - **Build Command**: `pip install -r requirements.txt`
+   - **Start Command**: `gunicorn app:app`
+3. Click **Create Web Service** and copy your backend URL (`https://<your-backend>.onrender.com`).
+
+#### 2. Deploy Frontend on [Vercel](https://vercel.com)
+1. In Vercel Dashboard, click **Add New...** → **Project** → import `FixUP`.
+2. Settings:
+   - **Framework Preset**: `Vite`
+   - **Root Directory**: `frontend`
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+3. Under **Environment Variables**:
+   - `VITE_API_BASE_URL` = `https://<your-backend>.onrender.com`
+4. Click **Deploy**.
+
+---
+
+### Option B: 1-Click Multi-Service on Render
+Connect your repository in Render and create a **Blueprint Instance**. Render will automatically read `render.yaml` and provision both the `fixup-backend` web service and `fixup-frontend` static site connected together.
+
+---
+
 ## 🛡️ Privacy & Security Design
 - No passwords, emails, or personal student accounts stored.
 - Upvotes use browser-generated UUIDs hashed using SHA-256 on the backend.
